@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRECIFIC | Ferramenta de precificação</title>
+<meta name="claude:search" content="Ferramenta de precificação PRECIFIC em 8 passos, com duas janelas: calcular cada produto e organizar todos os produtos do negócio. Calcula o lucro de cada venda, o preço com IVA, descontos seguros e quanto o negócio precisa de vender, ranking de produtos e cenários. Calculadora de preços para pequenos negócios, em meticais.">
+<style>
+:root{--bg:#fff;--alt:#f3f3f5;--tx:#0b0b0e;--mu:#5a5a62;--bd:#d8d8de;--gold:#c9a227;--red:#c0392b;--ok:#1e8449;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101014;--alt:#18181d;--tx:#f2f2f4;--mu:#a4a4ae;--bd:#2c2c34;--red:#e8786b;--ok:#58d68d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101014;--alt:#18181d;--tx:#f2f2f4;--mu:#a4a4ae;--bd:#2c2c34;--red:#e8786b;--ok:#58d68d;color-scheme:dark}
+html{background:#0b0b0e;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b0b0e;z-index:10}
+.w{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:#0b0b0e;color:#fff;padding:28px 0}
+.tag{color:var(--gold);font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+h1{font-size:28px;line-height:1.2;margin:6px 0 8px}
+header p{margin:0;color:#b8b8c0}
+details{border:1px solid var(--bd);border-radius:12px;margin:14px 0;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;background:var(--alt);list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+.l{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#0b0b0e;align-items:center;justify-content:center;flex:none}
+.in{padding:4px 16px 16px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font:16px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.r b{text-align:right}
+.box{background:var(--alt);border-radius:10px;padding:4px 12px;margin-top:14px}
+.mu{color:var(--mu);font-size:14px}
+ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}
+.bad{color:var(--red)}.good{color:var(--ok)}
+[hidden]{display:none!important}.btn{display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:10px;background:var(--gold);color:#0b0b0e;font:700 16px system-ui,sans-serif;cursor:pointer}.btn:disabled{opacity:.6}
+.tabs{display:flex;gap:8px;margin:14px auto;max-width:680px;padding:0 16px}.tabs button{flex:1;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:700 15px system-ui,sans-serif;cursor:pointer}.tabs .on{background:var(--gold);color:#0b0b0e;border-color:var(--gold)}
+.pr{padding:10px 0;border-bottom:1px solid var(--bd)}.pr .a{display:flex;gap:8px;margin-top:6px}.pr button{padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);cursor:pointer;font:600 13px system-ui,sans-serif}
+.err{color:var(--red);min-height:20px;font-size:14px}.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0}.ck input{width:20px;height:20px;flex:none;margin-top:2px}select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font:16px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+footer{padding:24px 0;text-align:center;color:var(--mu);font-size:14px}
+
+:root{--bg:#f3f4f6;--card:#fff;--alt:#f3f4f6;--tx:#12151a;--mu:#5d6470;--bd:#e3e5ea;--gold:#c9a227;--ink:#0b0b0e;--red:#b3261e;--ok:#1b7a43;--sh:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e11;--card:#16181d;--alt:#1c1f25;--tx:#eef0f3;--mu:#9aa1ad;--bd:#2a2e36;--red:#ff8a80;--ok:#5fd38d;--sh:none}}
+html{background:var(--bg)}body{background:var(--bg);padding-bottom:92px;font-size:16px}
+body::before{background:var(--ink)}
+.top{background:var(--ink);color:#fff;padding:12px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.top .w{display:flex;align-items:center;gap:12px}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--gold);color:var(--ink);font:800 19px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.top b{display:block;font-size:17px;line-height:1.1}.top small{color:#b8b8c0;font-size:12px}
+.top a{margin-left:auto;display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;background:#1d9f55;padding:7px 12px;border-radius:20px}
+.top a svg{width:18px;height:18px}
+details{border:0;border-radius:16px;background:var(--card);box-shadow:var(--sh);margin:14px 0}
+summary{background:transparent;padding:16px;font-size:17px}
+.l{background:var(--ink);color:var(--gold);border-radius:9px;width:30px;height:30px;font-size:14px}
+.in{padding:0 16px 18px}
+.box{background:var(--alt);border-radius:12px;padding:2px 14px}
+.r{padding:10px 0}.r b{font-variant-numeric:tabular-nums}
+input,select{background:var(--card);border-radius:12px;padding:13px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+label{color:var(--tx)}
+.btn{border-radius:12px;padding:15px;font-size:16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;max-width:none;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);z-index:30;display:flex;gap:4px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mu);font:600 12px system-ui,sans-serif;padding:8px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs .on{background:var(--ink);color:var(--gold);border-color:transparent}
+.wa{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#1d9f55;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:25}
+.hero2{background:var(--ink);color:#fff;border-radius:18px;padding:20px;margin:14px 0}
+.hero2 small{color:#b8b8c0;font-size:14px}.hero2 .big{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;margin:2px 0 12px}
+.hero2 .sub{display:flex;gap:18px;font-size:14px;color:#d8d8de}.hero2 .sub b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+.hero2 .good{color:#5fd38d}.hero2 .bad{color:#ff8a80}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.k{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:12px}.k span{display:block;font-size:12px;color:var(--mu)}.k b{font-size:18px;font-variant-numeric:tabular-nums}
+.ev{padding:12px 0;border-bottom:1px solid var(--bd)}.ev .evh{display:flex;justify-content:space-between;gap:8px}
+.bn{background:#fff4d6;color:#5a4300;border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:600;cursor:pointer}
+@media (prefers-color-scheme:dark){.bn{background:#3a2f0d;color:#ffe28a}}
+#auth{min-height:100vh}.ah{background:var(--ink);color:#fff;padding:26px 0 30px}.ah h1{font-size:28px;line-height:1.2;margin:18px 0 10px}.ah p{color:#c8c8d0;margin:0 0 14px}
+.ah li{color:#e6e6ea;margin-bottom:8px}.ac{margin-top:-14px}.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:18px;margin-bottom:20px}
+.seg{display:flex;background:var(--alt);border-radius:12px;padding:4px;margin-bottom:6px}.seg button{flex:1;border:0;background:transparent;color:var(--mu);font:700 15px system-ui,sans-serif;padding:11px;border-radius:9px;cursor:pointer}.seg .on{background:var(--ink);color:var(--gold)}
+.f2{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:520px){.f2{grid-template-columns:1fr 1fr}.f2 .full{grid-column:1/3}}
+.lk{background:none;border:0;color:var(--tx);text-decoration:underline;font:inherit;padding:0;cursor:pointer}
+.lg{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 0 40px}
+.lg h3{margin:20px 0 6px;font-size:17px}.lg p,.lg li{color:var(--tx);font-size:15px}
+.mi{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border:0;border-radius:14px;box-shadow:var(--sh);padding:16px;margin:10px 0;color:var(--tx);font:600 16px system-ui,sans-serif;cursor:pointer;text-align:left;text-decoration:none}
+footer{padding:10px 0 20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><span class="mark">P</span><div><b>PRECIFIC</b><small>Geração de Lucro</small></div><a href="https://wa.me/258849159450?s=p" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.2Z"/></svg>Ajuda</a></div></header>
+<div id="auth" hidden>
+<div class="ah"><div class="w"><div style="display:flex;align-items:center;gap:10px"><span class="mark">P</span><b style="font-size:19px">PRECIFIC</b></div>
+<h1>Descobre o preço certo e quanto lucras em cada venda.</h1>
+<p>Conta gratuita para donos de pequenos negócios.</p>
+<ul style="padding-left:18px;margin:0"><li>Calcula custos, lucro e quanto vender para não perder dinheiro</li><li>Regista cada mudança de preço e o motivo</li><li>Compara os teus preços com o mercado da tua cidade</li></ul></div></div>
+<div class="w ac"><div class="card">
+<div class="seg"><button id="ta1" class="on" type="button">Entrar</button><button id="ta2" type="button">Criar conta</button></div>
+<div id="fl"><label for="le">E-mail</label><input id="le" type="email" autocomplete="email">
+<label for="lp">Palavra-passe</label><input id="lp" type="password" autocomplete="current-password">
+<button id="lbtn" class="btn" type="button" style="margin-top:16px">Entrar</button></div>
+<div id="fs" hidden><div class="f2"><div class="full"><label for="sn">Nome</label><input id="sn" autocomplete="name"></div>
+<div class="full"><label for="se">E-mail</label><input id="se" type="email" autocomplete="email"></div>
+<div><label for="sw">WhatsApp</label><input id="sw" type="tel" inputmode="tel" autocomplete="tel" placeholder="84 000 0000"></div>
+<div><label for="sc">Cidade</label><input id="sc" autocomplete="address-level2" placeholder="Ex.: Xai-Xai"></div>
+<div class="full"><label for="st">Tipo de negócio</label><input id="st" placeholder="Ex.: restaurante, loja, serviços"></div>
+<div class="full"><label for="sp">Palavra-passe (mínimo 6 caracteres)</label><input id="sp" type="password" autocomplete="new-password"></div></div>
+<label class="ck"><input type="checkbox" id="sk"><span>Aceito partilhar os meus preços, sem o meu nome, no ranking do mercado (opcional).</span></label>
+<label class="ck"><input type="checkbox" id="sa"><span>Li e aceito os <button class="lk" type="button" data-lg="termos">Termos e condições</button> e a <button class="lk" type="button" data-lg="priv">Política de privacidade</button>.</span></label>
+<button id="sbtn" class="btn" type="button">Criar conta grátis</button></div>
+<p id="amsg" class="err" role="alert"></p>
+<p class="mu" style="margin:0">Só tu vês os teus produtos e custos. Precisas de ajuda? <a href="https://wa.me/258849159450?s=p" target="_blank" rel="noopener" style="color:var(--tx)">Fala connosco no WhatsApp</a>.</p>
+</div></div></div>
+<div id="lg" class="lg" hidden><div class="w"><button id="lgb" class="lk" type="button">← Voltar</button><h2 id="lgt" style="margin:14px 0 4px"></h2><div id="lgc"></div></div></div>
+<div id="app" hidden>
+<nav class="tabs"><button id="tb1" class="on" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9Z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Produto</button><button id="tb2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Negócio</button><button id="tb3" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Evolução</button><button id="tb4" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></nav>
+<a class="wa" href="https://wa.me/258849159450?s=p" target="_blank" rel="noopener" aria-label="Ajuda por WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.2Z"/></svg></a>
+<main class="w">
+<div id="bn" class="bn" hidden></div>
+<div id="v1">
+
+<details open><summary><span class="l">P</span>Quanto o cliente acha que vale</summary><div class="in">
+<p class="mu">Quanto o cliente acha que o teu produto vale?</p>
+<label for="prod">Nome do produto (opcional)</label><input id="prod" placeholder="Ex.: bolo de aniversário">
+<label for="cat">Tipo de produto (para o ranking do mercado)</label><select id="cat"><option value="">Escolhe uma opção</option><option>Alimentação e bebidas</option><option>Roupa e calçado</option><option>Beleza e cuidados pessoais</option><option>Serviços</option><option>Agricultura</option><option>Construção e materiais</option><option>Telefones e electrónica</option><option>Outros</option></select>
+<div class="g"><div><label for="pv">Valor que o cliente aceitaria pagar</label><input id="pv" inputmode="decimal" placeholder="0"></div>
+<div><label for="conc">Concorrência mais barata</label><input id="conc" inputmode="decimal" placeholder="0"></div>
+<div><label for="concmax">Concorrência mais cara</label><input id="concmax" inputmode="decimal" placeholder="0"></div></div>
+<p class="mu" style="margin-top:14px"><b>Sugestões com base nos teus dados</b></p><ul id="pvs"></ul>
+</div></details>
+
+<details open><summary><span class="l">R</span>Quanto te custa</summary><div class="in">
+<p class="mu"><b>Quanto gastas em cada unidade</b> (o que gastas para fazer um produto)</p>
+<div class="g"><div><label for="mat">Matéria-prima</label><input id="mat" inputmode="decimal" placeholder="0"></div>
+<div><label for="emb">Embalagem</label><input id="emb" inputmode="decimal" placeholder="0"></div>
+<div><label for="tra">Transporte</label><input id="tra" inputmode="decimal" placeholder="0"></div>
+<div><label for="mod">Mão-de-obra directa</label><input id="mod" inputmode="decimal" placeholder="0"></div></div>
+<div class="g"><div><label for="p">Preço de venda actual</label><input id="p" inputmode="decimal" placeholder="0"></div>
+<div><label for="qty">Unidades vendidas por mês</label><input id="qty" inputmode="decimal" placeholder="0"></div></div>
+<div class="box"><div class="r"><span>Quanto te custa cada unidade</span><b id="cv"></b></div></div>
+</div></details>
+
+<details open><summary><span class="l">E</span>Quanto ganhas</summary><div class="in">
+<div class="box">
+<div class="r"><span>Ganho por unidade (preço − custo)</span><b id="mc"></b></div>
+<div class="r"><span>Do preço, quanto é lucro</span><b id="mb"></b></div>
+<div class="r"><span>Quanto acrescentas ao custo</span><b id="mkp"></b></div>
+<div class="r"><span>O que sobra das vendas por mês (antes das despesas fixas)</span><b id="lucro"></b></div>
+</div></div></details>
+
+<details open><summary><span class="l">C</span>Quanto vender para não perder</summary><div class="in">
+<div class="box">
+<div class="r"><span>Para pagar as despesas fixas (janela 2), precisas de vender</span><b id="pe"></b></div>
+<div class="r"><span>Isso é faturar</span><b id="pem"></b></div>
+<div class="r"><span>Folga (quanto as vendas podem cair)</span><b id="ms"></b></div>
+</div>
+<p class="mu">A folga mostra quanto as vendas podem cair antes de começares a perder dinheiro.</p>
+</div></details>
+
+<details open><summary><span class="l">I</span>Onde perdes dinheiro</summary><div class="in">
+<ul id="diag"></ul>
+<p class="mu" style="margin-top:16px"><b>Sugestões de preço</b></p><ul id="sug"></ul>
+<p class="mu" style="margin-top:16px"><b>Ranking do mercado</b></p><p id="rk" class="mu"></p>
+</div></details>
+
+<details open><summary><span class="l">F</span>Escolher o preço</summary><div class="in">
+<div class="g"><div><label for="meta">Quanto queres que este produto te deixe por mês (antes das despesas fixas)</label><input id="meta" inputmode="decimal" placeholder="0"></div>
+<div><label for="mk">Quanto queres acrescentar ao custo (%)</label><input id="mk" inputmode="decimal" placeholder="0"></div></div>
+<label for="iva">IVA (%)</label><input id="iva" inputmode="decimal" value="16"><p class="mu">A taxa geral em Moçambique é 16%. Usa 0 se o teu negócio não cobra IVA (por exemplo, no ISPC). Os preços acima são sem IVA.</p>
+<div class="box">
+<div class="r"><span>Preço para o ganho que queres (sem IVA)</span><b id="pmeta"></b></div>
+<div class="r"><span>Preço psicológico, sem IVA (termina em 9)</span><b id="ppsi"></b></div>
+<div class="r"><span>Preço com o acréscimo que queres (sem IVA)</span><b id="pmk"></b></div>
+<div class="r"><span>Preço final ao cliente, com IVA</span><b id="pfiva"></b></div>
+<div class="r"><span>Preço final com IVA, terminado em 9</span><b id="ppiva"></b></div>
+<div class="r"><span>Preço actual com IVA</span><b id="pativa"></b></div>
+</div></div></details>
+
+<details open><summary><span class="l">I</span>Vender mais</summary><div class="in">
+<p class="mu"><b>Desconto:</b> quanto tens de vender a mais para ganhar o mesmo?</p>
+<label for="disc">Desconto (%)</label><input id="disc" inputmode="decimal" placeholder="0">
+<div class="box"><div class="r"><span>Novo preço</span><b id="dp"></b></div><div class="r"><span>Para ganhar o mesmo, vende</span><b id="dq"></b></div></div>
+<p class="mu" style="margin-top:16px"><b>Descontos seguros:</b> o desconto máximo que não reduz o teu lucro, conforme o aumento de vendas.</p>
+<label for="uesp">Aumento de vendas que esperas com o desconto (%)</label><input id="uesp" inputmode="decimal" placeholder="0">
+<div class="box" id="ds"></div>
+<p class="mu" style="margin-top:18px"><b>Vender mais ao mesmo cliente:</b> oferece um produto melhor ou um extra</p>
+<div class="g"><div><label for="extp">Preço do extra</label><input id="extp" inputmode="decimal" placeholder="0"></div>
+<div><label for="extc">Custo do extra</label><input id="extc" inputmode="decimal" placeholder="0"></div></div>
+<label for="extpct">Clientes que aceitam o extra (%)</label><input id="extpct" inputmode="decimal" placeholder="0">
+<div class="box"><div class="r"><span>Ganho extra por mês</span><b id="ext"></b></div></div>
+</div></details>
+
+<details open><summary><span class="l">C</span>Ajustar e proteger o lucro</summary><div class="in">
+<p class="mu"><b>Aumentar o preço:</b> vale a pena?</p>
+<div class="g"><div><label for="aum">Aumento de preço (%)</label><input id="aum" inputmode="decimal" placeholder="0"></div>
+<div><label for="queda">Queda de vendas esperada (%)</label><input id="queda" inputmode="decimal" placeholder="0"></div></div>
+<div class="box"><div class="r"><span>Lucro mensal com o novo preço</span><b id="nl"></b></div><div class="r"><span>Diferença</span><b id="nd"></b></div></div>
+<p class="mu" style="margin-top:18px"><b>Se os custos subirem:</b></p>
+<label for="sub">Quanto vai subir o custo de cada unidade (%)</label><input id="sub" inputmode="decimal" placeholder="0">
+<div class="box"><div class="r"><span>Preço para manteres o mesmo lucro em cada venda</span><b id="ps"></b></div></div>
+</div></details>
+
+<div id="motbox" hidden><details open><summary>Motivo da alteração do preço</summary><div class="in"><label for="mot">Porque estás a mudar o preço?</label><select id="mot"><option value="">Escolhe o motivo</option><option>Aumento dos custos</option><option>Concorrência</option><option>Promoção ou desconto</option><option>Melhorar o lucro</option><option>Mudança na qualidade ou na oferta</option><option>Outro motivo</option></select><label for="mot2">Detalhes (opcional)</label><input id="mot2" placeholder="Ex.: a farinha subiu 15%"></div></details></div>
+<div class="in" style="padding:0"><button id="savebtn" type="button" class="btn">Guardar este produto</button><p id="savemsg" class="mu"></p></div>
+</div>
+<div id="v2" hidden>
+<div class="hero2"><small>Lucro líquido do mês</small><div class="big" id="k1">-</div><div class="sub"><div><small>Faturado</small><b id="k2">-</b></div><div><small>Gastos</small><b id="k3">-</b></div></div></div>
+<details open><summary><span class="l">$</span>Despesas fixas do negócio (por mês)</summary><div class="in">
+<p class="mu" style="margin-top:16px"><b>Despesas fixas por mês</b> (as que pagas mesmo sem vender)</p>
+<div class="g"><div><label for="ren">Renda do espaço</label><input id="ren" inputmode="decimal" placeholder="0"></div>
+<div><label for="sal">Salários</label><input id="sal" inputmode="decimal" placeholder="0"></div>
+<div><label for="ene">Energia, água, internet</label><input id="ene" inputmode="decimal" placeholder="0"></div>
+<div><label for="out">Outras despesas fixas</label><input id="out" inputmode="decimal" placeholder="0"></div></div>
+<p class="mu">Preenche uma só vez. Valem para todos os produtos.</p></div></details>
+<details open><summary><span class="l">≡</span>Os meus produtos</summary><div class="in"><div id="plist"></div></div></details>
+<details open><summary><span class="l">Σ</span>Gastos e ganhos do negócio</summary><div class="in"><div class="box" id="res"></div></div></details>
+<details open><summary><span class="l">C</span>Quanto o negócio precisa de vender</summary><div class="in"><div class="box" id="pec"></div><p class="mu">Usa o lucro médio de cada venda, conforme o que vendes de cada produto.</p></div></details>
+<details open><summary><span class="l">★</span>Ranking e alertas</summary><div class="in"><div id="rank"></div><ul id="alerts"></ul></div></details>
+<details open><summary><span class="l">?</span>E se... (todos os produtos de uma vez)</summary><div class="in">
+<div class="g"><div><label for="wa">Preços (%)</label><input id="wa" inputmode="decimal" placeholder="0"></div>
+<div><label for="wc">Custos (%)</label><input id="wc" inputmode="decimal" placeholder="0"></div>
+<div><label for="wq">Vendas (%)</label><input id="wq" inputmode="decimal" placeholder="0"></div></div>
+<p class="mu">Escreve a variação: positiva para subir, negativa para descer.</p>
+<div class="box" id="wif"></div></div></details>
+</div>
+<div id="v3" hidden>
+<div class="kp"><div class="k"><span>Alterações</span><b id="h1">-</b></div><div class="k"><span>Variação</span><b id="h2">-</b></div><div class="k"><span>Última</span><b id="h3">-</b></div></div>
+<details open><summary>Evolução do preço</summary><div class="in"><label for="hp">Produto ou serviço</label><select id="hp"></select><div id="hc" style="margin-top:12px"></div></div></details>
+<details open><summary>Histórico de alterações</summary><div class="in"><div id="ht"></div></div></details>
+</div>
+<div id="v4" hidden>
+<button class="mi" type="button" data-lg="termos">Termos e condições <span>›</span></button>
+<button class="mi" type="button" data-lg="priv">Política de privacidade <span>›</span></button>
+<button class="mi" type="button" data-lg="uso">Política de uso e cookies <span>›</span></button>
+<a class="mi" href="https://wa.me/258849159450?s=p" target="_blank" rel="noopener">Ajuda e dúvidas por WhatsApp <span>›</span></a>
+<details open><summary><span class="l">☺</span>A minha conta</summary><div class="in"><p id="who" class="mu"></p>
+<label class="ck"><input type="checkbox" id="pshare"><span>Partilhar os meus preços, sem o meu nome, no ranking do mercado</span></label>
+<label class="ck"><input type="checkbox" id="pavisos" checked><span>Quero receber avisos por e-mail quando um preço precisar de ajuste (disponível em breve)</span></label>
+<button id="sair" type="button" class="btn">Sair</button></div></details>
+</div>
+</main>
+</div>
+<footer><div class="w mu" style="font-size:13px;text-align:center">PRECIFIC · Elton Rvga · ER GESTÃO<br>Os resultados são estimativas com base nos valores que preencheste.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function v(i){var x=parseFloat(String($(i).value).replace(",","."));return isFinite(x)?x:0}
+function f(n){return isFinite(n)?n.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2})+" MT":"-"}
+function pc(n){return isFinite(n)?n.toLocaleString("pt-PT",{maximumFractionDigits:1})+"%":"-"}
+function t(i,s){$(i).textContent=s}
+function calc(){
+var cv=v("mat")+v("emb")+v("tra")+v("mod"),cf=cfTotal(),q=v("qty"),p=v("p"),pv=v("pv"),cc=v("conc");
+t("cv",f(cv));
+var mc=p-cv,lucro=q*mc,mb=p>0?mc/p:NaN;
+t("mc",f(mc));t("mb",p>0?pc(mb*100):"-");t("mkp",cv>0?pc(mc/cv*100):"-");t("lucro",f(lucro));
+var pe=mc>0?Math.ceil(cf/mc):NaN;
+t("pe",mc>0&&cf>0?pe+" unidades/mês":(cf>0?"Não chega para cobrir os custos":"Preenche as despesas fixas na janela 2"));t("pem",mc>0&&cf>0?f(pe*p):"-");
+var ms=mc>0&&q>0&&cf>0?(q-cf/mc)/q*100:NaN;t("ms",pc(ms));
+var d=[];
+if(p>0&&p<=cv)d.push('<span class="bad">Vendes abaixo do custo: cada venda dá prejuízo.</span>');
+else if(mc>0&&q>0&&cf>0&&q<pe)d.push('<span class="bad">Vendes menos do que precisas para não perder dinheiro: faltam '+(pe-q)+' unidades por mês para cobrir os custos.</span>');
+if(pv>0&&p>0&&p<pv)d.push('O teu preço está abaixo do que o cliente acha que vale: podes ganhar até '+f(pv-p)+' a mais por unidade.');
+if(cc>0&&p>0&&p<cc*0.9)d.push('Estás '+pc((1-p/cc)*100)+' abaixo da concorrência. Confirma se isso é mesmo necessário.');
+if(isFinite(ms)&&ms<20)d.push('Pouca folga: uma pequena queda nas vendas pode dar prejuízo.');
+if(!d.length)d.push(p>0&&cv>0?'<span class="good">Não encontrei perdas graves nos números que preencheste.</span>':'Preenche os custos, o preço e as vendas para ver o diagnóstico.');
+$("diag").innerHTML=d.map(function(x){return"<li>"+x+"</li>"}).join("");
+var pm=q>0?cv+v("meta")/q:NaN;t("pmeta",v("meta")>0&&q>0?f(pm):"-");
+t("ppsi",v("meta")>0&&q>0?f(Math.ceil((pm+1)/10)*10-1):"-");
+t("pmk",v("mk")>0&&cv>0?f(cv*(1+v("mk")/100)):"-");
+var dd=v("disc")/100,np=p*(1-dd),nmc=np-cv;
+t("dp",dd>0&&p>0?f(np):"-");
+t("dq",dd>0&&mc>0&&q>0?(nmc>0?Math.ceil(q*mc/nmc)+" unidades (+"+pc((q*mc/nmc/q-1)*100)+")":"Impossível: abaixo do custo"):"-");
+t("ext",f(q*(v("extpct")/100)*(v("extp")-v("extc"))));
+var ap=p*(1+v("aum")/100),aq=q*(1-v("queda")/100),nl=aq*(ap-cv)-cf;
+t("nl",v("aum")>0&&p>0?f(nl):"-");
+var dif=nl-lucro,e=$("nd");e.textContent=v("aum")>0&&p>0?(dif>=0?"+":"")+f(dif):"-";e.className=dif>=0?"good":"bad";
+t("ps",v("sub")>0&&mb>0&&mb<1?f(cv*(1+v("sub")/100)/(1-mb)):"-");
+var iva=v("iva")/100,fin=pm*(1+iva);
+t("pfiva",v("meta")>0&&q>0?f(fin):"-");
+t("ppiva",v("meta")>0&&q>0?f(Math.ceil((fin+1)/10)*10-1):"-");
+t("pativa",p>0?f(p*(1+iva)):"-");
+var rw="";
+if(mc>0&&p>0){[10,25,50,100].forEach(function(u){rw+='<div class="r"><span>Se as vendas subirem '+u+'%</span><b>desconto até '+pc(mc*(u/100)/((1+u/100)*p)*100)+'</b></div>'});
+var ue=v("uesp");if(ue>0)rw+='<div class="r"><span>Com +'+pc(ue)+' (o teu valor)</span><b class="good">até '+pc(mc*(ue/100)/((1+ue/100)*p)*100)+'</b></div>'}
+else rw='<div class="r"><span>Preenche o preço e os custos</span><b>-</b></div>';
+$("ds").innerHTML=rw;
+var cmax=v("concmax"),hi=Math.max(pv,cmax||cc),fl=cv,lo=fl*1.2,su=[];
+if(p>0&&cv>0)su.push("Preço mínimo para não perderes dinheiro em cada unidade: "+f(fl)+" ("+f(fl*(1+iva))+" com IVA).");
+if(hi>0&&lo>0){if(hi>=lo)su.push("Faixa de preço sugerida (para ganhares pelo menos 20% sobre o custo de cada unidade): "+f(lo)+" a "+f(hi)+" sem IVA, ou "+f(lo*(1+iva))+" a "+f(hi*(1+iva))+" com IVA. Começa a meio e testa com clientes.");
+else su.push('<span class="bad">O mercado e o que o cliente acha que vale não deixam um lucro de pelo menos 20% sobre o custo de cada unidade. Reduz custos, vende mais ou melhora o que o cliente vê de valor (apresentação, embalagem, atendimento).</span>');
+if(p>0&&p>hi)su.push("O teu preço está acima do que o mercado e o cliente aceitam: justifica com qualidade ou baixa o preço.");
+if(p>0&&p<lo)su.push("O teu preço está abaixo da faixa sugerida: podes subir sem sair do mercado.")}
+if(!su.length)su.push("Preenche os custos, quanto o cliente acha que vale e a concorrência para receber sugestões.");
+$("sug").innerHTML=su.map(function(x){return"<li>"+x+"</li>"}).join("");
+var pl=[],mid=cmax>0&&cc>0?(cc+cmax)/2:cc;
+if(pv>0&&mid>0){if(pv>=mid*1.1)pl.push("O cliente valoriza o teu produto acima da média da concorrência ("+f(mid)+"): há espaço para preço premium, se mostrares a qualidade.");
+else if(pv<=mid*0.9)pl.push("O cliente valoriza menos do que a concorrência cobra: melhora a apresentação, a embalagem e o atendimento antes de subir o preço.");
+else pl.push("O cliente valoriza o teu produto ao nível do mercado: compete por qualidade e serviço, e não só por preço.")}
+if(pv>0&&p>0){if(p<pv)pl.push("Cobras "+f(pv-p)+" abaixo do que o cliente acha que vale, por unidade.");else if(p>pv)pl.push("Cobras "+f(p-pv)+" acima do que o cliente diz pagar: podes perder vendas.")}
+if(!pl.length)pl.push("Pergunta a 5 clientes reais quanto pagariam e preenche os campos.");
+$("pvs").innerHTML=pl.map(function(x){return"<li>"+x+"</li>"}).join("");
+renderV2();rank();motCheck();
+}
+document.querySelectorAll("input").forEach(function(i){i.addEventListener("input",calc)});
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(x){var n=parseFloat(String(x).replace(",","."));return isFinite(n)?n:0}
+var SB_URL="https://orutfhzfueiigepensux.supabase.co",SB_KEY="sb_publishable_60dRQMcfmibbmkrwcml4WQ_FOnyJtxg";
+var sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+var S={items:[],hist:[]},ME=null,PERFIL=null,editId=null,FX=["ren","sal","ene","out"],FXC={ren:"renda",sal:"salarios",ene:"energia",out:"outras"},PF=["prod","cat","pv","conc","concmax","mat","emb","tra","mod","p","qty"];
+
+function cfTotal(){return FX.reduce(function(a,k){return a+v(k)},0)}
+function tab(n){for(var i=1;i<=4;i++){$("v"+i).hidden=n!==i;$("tb"+i).className=n===i?"on":""}if(n===3)renderDash();window.scrollTo(0,0)}
+[1,2,3,4].forEach(function(i){$("tb"+i).addEventListener("click",function(){tab(i)})});
+var WAURL="https://wa.me/258849159450?s=p",MAIL="eltonmacamo024@gmail.com",WKEY="ac106597-70f3-4716-9d9e-9f6a120709d5",origP=0;
+var LEG={
+termos:{t:"Termos e condições",h:"<p>Última actualização: dezembro de 2026.</p><h3>1. Quem somos</h3><p>A ferramenta PRECIFIC é gerida por Elton Rvga (Era Revolucionária / ER GESTÃO), em Xai-Xai, Moçambique. Contacto: "+MAIL+" ou WhatsApp +258 84 915 9450.</p><h3>2. O que oferece</h3><p>Uma ferramenta para calcular custos, lucro, preços e acompanhar a evolução dos preços do teu negócio. Os resultados são estimativas feitas com os valores que preenches. Não substituem o conselho de um contabilista, jurista ou consultor.</p><h3>3. A tua conta</h3><p>Deves dar informações verdadeiras e guardar a tua palavra-passe. És responsável pelo que é feito com a tua conta. Podes pedir a eliminação da conta a qualquer momento.</p><h3>4. Uso permitido</h3><p>Usa a ferramenta só para a gestão legítima do teu negócio. Não é permitido tentar aceder a dados de outras pessoas, danificar o serviço ou introduzir informação falsa de forma abusiva.</p><h3>5. Responsabilidade</h3><p>Fazemos o possível para o serviço funcionar bem, mas não garantimos que esteja sempre disponível nem livre de erros. Não somos responsáveis por perdas resultantes de decisões tomadas com base nos resultados.</p><h3>6. Propriedade intelectual</h3><p>O nome PRECIFIC, o framework e o conteúdo da ferramenta pertencem a Elton Rvga. Os dados que introduzes continuam a ser teus.</p><h3>7. Alterações</h3><p>Podemos actualizar estes termos. Quando houver mudanças importantes, avisaremos na ferramenta.</p><h3>8. Lei aplicável</h3><p>Estes termos regem-se pela lei de Moçambique.</p>"},
+priv:{t:"Política de privacidade",h:"<p>Última actualização: dezembro de 2026.</p><h3>Que dados recolhemos</h3><ul><li>Dados da conta: nome, e-mail, WhatsApp, cidade e tipo de negócio.</li><li>Dados da ferramenta: produtos, custos, preços, vendas, despesas fixas e histórico de alterações de preço.</li></ul><h3>Para que usamos</h3><ul><li>Criar a tua conta e guardar os teus dados.</li><li>Mostrar-te resultados, alertas e a evolução dos preços.</li><li>Contactar-te sobre a ferramenta e responder às tuas dúvidas.</li><li>Ranking do mercado: apenas se aceitares, os teus preços entram em médias por cidade e tipo de produto, sem o teu nome. O ranking só aparece com dados de pelo menos 5 produtos.</li></ul><h3>Com quem partilhamos</h3><p>Não vendemos os teus dados. Usamos serviços técnicos para guardar os dados (Supabase) e para avisar o administrador de novos cadastros por e-mail (Web3Forms).</p><h3>Segurança</h3><p>Cada pessoa só vê os seus próprios produtos e custos. Usa uma palavra-passe forte e não a partilhes.</p><h3>Os teus direitos</h3><p>Podes pedir para ver, corrigir ou eliminar os teus dados, ou retirar o consentimento para o ranking, através de "+MAIL+" ou do WhatsApp +258 84 915 9450. Também podes desligar a partilha do ranking em Menu, A minha conta.</p><h3>Conservação</h3><p>Guardamos os dados enquanto a conta existir. Ao eliminarmos a conta, os dados são apagados.</p>"},
+uso:{t:"Política de uso e cookies",h:"<p>Última actualização: dezembro de 2026.</p><h3>Uso justo</h3><p>A ferramenta destina-se a donos de negócios e gestores. Pedimos que a uses com boa-fé e que não partilhes o acesso com terceiros.</p><h3>Cookies e armazenamento</h3><p>Não usamos cookies de publicidade. O teu navegador guarda localmente a sessão iniciada, para não teres de entrar de cada vez. Ao sair da conta, essa sessão é apagada.</p><h3>Avisos</h3><p>Os avisos de preço são mostrados dentro da ferramenta. Avisos por e-mail serão activados mais tarde e só os receberás se mantiveres essa opção ligada em Menu, A minha conta.</p><h3>Dúvidas</h3><p>Fala connosco por WhatsApp (+258 84 915 9450) ou por "+MAIL+".</p>"}};
+function showLegal(k){var x=LEG[k];$("lgt").textContent=x.t;$("lgc").innerHTML=x.h;$("lg").hidden=false;$("lg").scrollTop=0}
+$("lgb").addEventListener("click",function(){$("lg").hidden=true});
+document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-lg]"):null;if(t)showLegal(t.dataset.lg)});
+function fmtD(s){var d=new Date(s);return("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()}
+function chart(rows){
+if(!rows.length)return'<p class="mu">Ainda não há registos para este produto.</p>';
+var W=320,H=180,L=44,R=14,T=16,B=30,ps=rows.map(function(x){return Number(x.preco_novo)}),mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);
+if(mn===mx){mn=mn*0.9;mx=mx*1.1||1}
+var t0=+new Date(rows[0].criado_em),t1=Math.max(Date.now(),+new Date(rows[rows.length-1].criado_em));if(t1===t0)t1=t0+86400000;
+function X(t){return L+(t-t0)/(t1-t0)*(W-L-R)}function Y(p){return T+(1-(p-mn)/(mx-mn))*(H-T-B)}
+var d="",dots="";
+rows.forEach(function(x,i){var px=X(+new Date(x.criado_em)),py=Y(Number(x.preco_novo));d+=(i?"L"+px.toFixed(1)+" "+Y(Number(rows[i-1].preco_novo)).toFixed(1)+" L":"M")+px.toFixed(1)+" "+py.toFixed(1)+" ";dots+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="5" style="fill:#c9a227;stroke:var(--card);stroke-width:2"/>'});
+d+="L"+X(t1).toFixed(1)+" "+Y(ps[ps.length-1]).toFixed(1);
+var tx='font-family="system-ui,sans-serif" font-size="11" style="fill:var(--mu)"';
+return'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução do preço ao longo do tempo" style="width:100%;height:auto"><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mx).toFixed(1)+'" y2="'+Y(mx).toFixed(1)+'" style="stroke:var(--bd)"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mn).toFixed(1)+'" y2="'+Y(mn).toFixed(1)+'" style="stroke:var(--bd)"/><text x="'+(L-6)+'" y="'+(Y(mx)+4).toFixed(1)+'" text-anchor="end" '+tx+'>'+Math.round(mx)+'</text><text x="'+(L-6)+'" y="'+(Y(mn)+4).toFixed(1)+'" text-anchor="end" '+tx+'>'+Math.round(mn)+'</text><path d="'+d+'" fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:var(--tx)"/>'+dots+'<text x="'+L+'" y="'+(H-8)+'" '+tx+'>'+fmtD(t0)+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" '+tx+'>'+fmtD(t1)+'</text></svg><p class="mu" style="margin:4px 0 0;font-size:13px">Preço em MT. Cada ponto é uma alteração.</p>'}
+function renderDash(){
+var H=S.hist.slice().sort(function(a,b){return new Date(a.criado_em)-new Date(b.criado_em)}),names=[];
+H.forEach(function(x){if(names.indexOf(x.produto_nome)<0)names.push(x.produto_nome)});
+var sel=$("hp"),cur=sel.value;sel.innerHTML=names.map(function(n){return"<option>"+esc(n)+"</option>"}).join("");if(names.indexOf(cur)>=0)sel.value=cur;
+var rows=H.filter(function(x){return x.produto_nome===sel.value});
+$("hc").innerHTML=chart(rows);
+$("h1").textContent=rows.length?String(rows.filter(function(x){return x.preco_anterior!==null&&x.preco_anterior!==undefined}).length):"-";
+var a=rows.length?Number(rows[0].preco_novo):0,b=rows.length?Number(rows[rows.length-1].preco_novo):0,vr=a>0?(b/a-1)*100:0;
+$("h2").textContent=rows.length?(vr>=0?"+":"")+pc(vr):"-";$("h2").className=vr>=0?"good":"bad";
+$("h3").textContent=rows.length?fmtD(rows[rows.length-1].criado_em):"-";
+$("ht").innerHTML=H.length?H.slice().reverse().map(function(x){var p0=x.preco_anterior,n=Number(x.preco_novo),vv=p0>0?(n/p0-1)*100:null;return'<div class="ev"><div class="evh"><b>'+esc(x.produto_nome)+'</b><span class="mu">'+fmtD(x.criado_em)+'</span></div><div>'+(p0!==null&&p0!==undefined?f(Number(p0))+" → ":"Preço inicial: ")+"<b>"+f(n)+"</b>"+(vv===null?"":' <span class="'+(vv>=0?"good":"bad")+'">('+(vv>=0?"+":"")+pc(vv)+")</span>")+'</div><div class="mu">'+esc(x.motivo||"")+"</div></div>"}).join(""):'<p class="mu">Quando guardares ou alterares o preço de um produto, o registo aparece aqui, com a data e o motivo.</p>'}
+$("hp").addEventListener("change",renderDash);
+async function logPrice(pid,nome,ant,novo,motivo){var r=await sb.from("historico_precos").insert({user_id:ME.id,produto_id:pid,produto_nome:nome,preco_anterior:ant,preco_novo:novo,motivo:motivo}).select().single();if(!r.error&&r.data)S.hist.push(r.data)}
+function motCheck(){var box=$("motbox");if(editId){box.hidden=num($("p").value)===origP}else{box.hidden=true}}
+function reportSignup(d,sh){try{fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WKEY,subject:"Novo cadastro na ferramenta PRECIFIC: "+d.nome,from_name:"Ferramenta PRECIFIC",nome:d.nome,email:d.email,whatsapp:d.whatsapp,cidade:d.cidade,tipo_de_negocio:d.tipo_negocio,partilha_ranking:sh?"sim":"nao"})}).catch(function(){})}catch(e){}}
+$("savebtn").addEventListener("click",async function(){
+var g={};PF.forEach(function(k){g[k]=$(k).value.trim()});
+if(!g.prod||num(g.p)<=0||num(g.qty)<=0){$("savemsg").textContent="Escreve o nome do produto, o preço e as vendas por mês.";return}
+var changed=!!editId&&num(g.p)!==origP,why="";
+if(changed){if(!$("mot").value){$("savemsg").textContent="Escolhe o motivo da alteração do preço.";return}why=$("mot").value+($("mot2").value.trim()?": "+$("mot2").value.trim():"")}
+var row={user_id:ME.id,nome:g.prod,categoria:g.cat||"Outros",preco:num(g.p),custo:num(g.mat)+num(g.emb)+num(g.tra)+num(g.mod),vendas:num(g.qty),dados:g,atualizado_em:new Date().toISOString()};
+$("savebtn").disabled=true;var r;
+if(editId){r=await sb.from("produtos").update(row).eq("id",editId).select().single()}else{r=await sb.from("produtos").insert(row).select().single()}
+$("savebtn").disabled=false;
+if(r.error){$("savemsg").textContent="Não foi possível guardar. Tenta de novo.";return}
+var it={id:r.data.id,f:g};
+if(editId){S.items=S.items.map(function(x){return x.id===editId?it:x});if(changed)await logPrice(r.data.id,g.prod,origP,num(g.p),why)}else{S.items.push(it);await logPrice(r.data.id,g.prod,null,num(g.p),"Preço inicial")}
+editId=null;$("savebtn").textContent="Guardar este produto";$("savemsg").textContent="";$("mot").value="";$("mot2").value="";
+PF.forEach(function(k){$(k).value=""});calc();tab(2)});
+$("plist").addEventListener("click",async function(e){var d=e.target.dataset;
+if(d.del){var r=await sb.from("produtos").delete().eq("id",Number(d.del));if(!r.error){S.items=S.items.filter(function(x){return String(x.id)!==d.del});calc()}}
+if(d.ed){var it=S.items.filter(function(x){return String(x.id)===d.ed})[0];if(it){PF.forEach(function(k){$(k).value=it.f[k]||""});editId=it.id;origP=num(it.f.p);$("savebtn").textContent="Actualizar produto";$("savemsg").textContent="A editar: "+it.f.prod;calc();tab(1)}}});
+var fxT=null;
+function saveFx(){if(!ME)return;clearTimeout(fxT);fxT=setTimeout(function(){var o={user_id:ME.id,atualizado_em:new Date().toISOString()};FX.forEach(function(k){o[FXC[k]]=num($(k).value)});sb.from("despesas_fixas").upsert(o)},800)}
+FX.forEach(function(k){$(k).addEventListener("input",saveFx)});
+var rkT=null;
+function rank(){clearTimeout(rkT);rkT=setTimeout(async function(){
+var el=$("rk"),cat=$("cat").value,p=v("p");
+if(!ME||!PERFIL||!PERFIL.cidade||!cat||p<=0){el.textContent="Escolhe o tipo de produto e o preço para veres como estás no mercado da tua cidade.";return}
+var r=await sb.rpc("ranking_mercado",{p_categoria:cat,p_cidade:PERFIL.cidade,p_preco:p});
+if(r.error){el.textContent="O ranking não está disponível agora.";return}
+var d=r.data&&r.data[0];
+if(!d){el.textContent="Ainda não há dados suficientes em "+PERFIL.cidade+" para este tipo de produto. Quando mais negócios partilharem os preços, o ranking aparece aqui.";return}
+el.textContent=d.total+" produtos deste tipo em "+PERFIL.cidade+". Preço médio: "+f(Number(d.preco_medio))+" (de "+f(Number(d.preco_min))+" a "+f(Number(d.preco_max))+"). O teu preço está acima ou igual ao de "+Number(d.percentil)+"% dos outros."},700)}
+function say(m){$("amsg").textContent=m}
+function show(inside){$("auth").hidden=inside;$("app").hidden=!inside}
+async function enter(user){
+ME=user;
+var p=await sb.from("perfis").select("*").eq("id",user.id).maybeSingle();PERFIL=p.data;
+if(!PERFIL){var m=user.user_metadata||{},np={id:user.id,nome:m.nome||"",whatsapp:m.whatsapp||"",cidade:m.cidade||"",tipo_negocio:m.tipo_negocio||"",partilha_mercado:!!m.partilha},ins=await sb.from("perfis").insert(np);if(!ins.error)PERFIL=np}
+var d=await sb.from("despesas_fixas").select("*").eq("user_id",user.id).maybeSingle();
+FX.forEach(function(k){$(k).value=d.data&&d.data[FXC[k]]?d.data[FXC[k]]:""});
+var pr=await sb.from("produtos").select("*").order("id");
+S.items=(pr.data||[]).map(function(r){return{id:r.id,f:r.dados||{}}});
+try{var hh=await sb.from("historico_precos").select("*").order("criado_em");S.hist=hh.error?[]:(hh.data||[])}catch(e){S.hist=[]}
+$("pavisos").checked=!PERFIL||PERFIL.avisos_email!==false;
+$("who").textContent=PERFIL?(PERFIL.nome+" · "+PERFIL.cidade):"";
+$("pshare").checked=!!(PERFIL&&PERFIL.partilha_mercado);
+show(true);calc();tab(1)}
+$("pavisos").addEventListener("change",function(){if(ME)sb.from("perfis").update({avisos_email:this.checked}).eq("id",ME.id)});
+async function boot(){
+if(!sb){show(false);say("Sem ligação. Verifica a internet e abre de novo.");return}
+var r=await sb.auth.getSession();
+if(r.data&&r.data.session){await enter(r.data.session.user)}else{show(false)}}
+$("bn").addEventListener("click",function(){tab(2)});
+$("ta1").addEventListener("click",function(){$("fl").hidden=false;$("fs").hidden=true;$("ta1").className="on";$("ta2").className="";say("")});
+$("ta2").addEventListener("click",function(){$("fl").hidden=true;$("fs").hidden=false;$("ta2").className="on";$("ta1").className="";say("")});
+$("lbtn").addEventListener("click",async function(){
+var em=$("le").value.trim(),pw=$("lp").value;if(!em||!pw){say("Escreve o e-mail e a palavra-passe.");return}
+$("lbtn").disabled=true;var r=await sb.auth.signInWithPassword({email:em,password:pw});$("lbtn").disabled=false;
+if(r.error){say("E-mail ou palavra-passe incorrectos.");return}
+say("");await enter(r.data.user)});
+$("sbtn").addEventListener("click",async function(){
+var d={nome:$("sn").value.trim(),email:$("se").value.trim(),whatsapp:$("sw").value.trim(),cidade:$("sc").value.trim(),tipo_negocio:$("st").value.trim()},pw=$("sp").value;
+if(!d.nome||!d.email||!d.whatsapp||!d.cidade||!d.tipo_negocio||!pw){say("Preenche todos os campos.");return}
+if(pw.length<6){say("A palavra-passe precisa de pelo menos 6 caracteres.");return}
+if(!$("sa").checked){say("Aceita guardar os teus dados para criares a conta.");return}
+$("sbtn").disabled=true;
+var r=await sb.auth.signUp({email:d.email,password:pw,options:{data:{nome:d.nome,whatsapp:d.whatsapp,cidade:d.cidade,tipo_negocio:d.tipo_negocio,partilha:$("sk").checked}}});
+$("sbtn").disabled=false;
+if(r.error){say(/registered|already/i.test(r.error.message||"")?"Este e-mail já tem conta. Usa a opção Entrar.":"Não foi possível criar a conta. Tenta de novo.");return}
+reportSignup(d,$("sk").checked);if(r.data.session){say("");await enter(r.data.user)}else{say("Conta criada. Confirma o teu e-mail e depois entra.")}});
+$("pshare").addEventListener("change",async function(){if(!ME)return;var r=await sb.from("perfis").update({partilha_mercado:this.checked}).eq("id",ME.id);if(!r.error&&PERFIL)PERFIL.partilha_mercado=this.checked});
+$("sair").addEventListener("click",async function(){await sb.auth.signOut();ME=null;PERFIL=null;S.items=[];S.hist=[];editId=null;PF.concat(FX).forEach(function(k){$(k).value=""});$("le").value="";$("lp").value="";calc();show(false);$("ta1").click()});
+function renderV2(){
+
+var cf=cfTotal(),it=S.items.map(function(o){var g=o.f,cv=num(g.mat)+num(g.emb)+num(g.tra)+num(g.mod),p=num(g.p),q=num(g.qty);return{id:o.id,n:g.prod||"Produto",p:p,q:q,cv:cv,fat:p*q,cvt:cv*q,ct:(p-cv)*q,mg:p>0?(p-cv)/p:0}});
+var fat=0,cvt=0;it.forEach(function(x){fat+=x.fat;cvt+=x.cvt});
+var ct=fat-cvt,luc=ct-cf,mm=fat>0?ct/fat:0;
+var kk=$("k1");kk.textContent=f(luc);kk.className="big "+(luc>=0?"good":"bad");$("k2").textContent=f(fat);$("k3").textContent=f(cvt+cf);
+var need=it.filter(function(x){return x.ct<=0||x.mg<0.2}).length,bn=$("bn");
+if(need>0){bn.hidden=false;bn.textContent=need+(need===1?" produto precisa":" produtos precisam")+" de ajuste de preço. Toca para ver."}else{bn.hidden=true}
+it.sort(function(a,b){return b.ct-a.ct});
+$("plist").innerHTML=it.length?it.map(function(x){return'<div class="pr"><b>'+esc(x.n)+'</b><br><span class="mu">'+f(x.p)+' · '+x.q+' un/mês · sobra '+f(x.ct)+' ('+pc(ct>0?x.ct/ct*100:0)+' do total)</span><div class="a"><button data-ed="'+x.id+'" type="button">Editar</button><button data-del="'+x.id+'" type="button">Apagar</button></div></div>'}).join(""):'<p class="mu">Ainda não guardaste produtos. Calcula um produto na janela 1 e toca em "Guardar este produto".</p>';
+function row(a,b,c){return'<div class="r"><span>'+a+'</span><b'+(c?' class="'+c+'"':'')+'>'+b+'</b></div>'}
+$("res").innerHTML=row("Ganhos: total faturado por mês",f(fat))+row("Gastos com os produtos",f(cvt))+row("Despesas fixas do negócio",f(cf))+row("Total de gastos",f(cvt+cf))+row("Lucro líquido por mês",f(luc),luc>=0?"good":"bad")+row("Lucro médio de cada venda",fat>0?pc(mm*100):"-");
+var pe=mm>0&&cf>0?cf/mm:NaN;
+$("pec").innerHTML=row("Precisas de faturar por mês",isFinite(pe)?f(pe):"-")+row("Faturas agora",f(fat))+row("Folga (quanto as vendas podem cair)",isFinite(pe)&&fat>0?pc((fat-pe)/fat*100):"-");
+$("rank").innerHTML=it.length?row("Produto que mais dinheiro deixa",esc(it[0].n)+" ("+f(it[0].ct)+")","good")+row("Produto que menos dinheiro deixa",esc(it[it.length-1].n)+" ("+f(it[it.length-1].ct)+")",it[it.length-1].ct<=0?"bad":""):"";
+var al=[];
+it.forEach(function(x){if(x.ct<=0)al.push('<span class="bad">'+esc(x.n)+' não deixa dinheiro: revê o preço ou o custo.</span>');else if(x.mg<0.2)al.push(esc(x.n)+' deixa só '+pc(x.mg*100)+' do preço como lucro: revê o preço ou o custo.')});
+if(it.length&&luc<0)al.push('<span class="bad">O negócio perde '+f(-luc)+' por mês depois das despesas fixas.</span>');
+if(isFinite(pe)&&fat<pe)al.push("Faltam "+f(pe-fat)+" de faturação por mês para não perderes dinheiro.");
+if(it.length>1&&ct>0&&it[0].ct/ct>0.6)al.push("Mais de 60% do dinheiro que sobra vem de "+esc(it[0].n)+": o negócio depende muito de um produto.");
+if(it.length&&!al.length)al.push('<span class="good">Sem alertas nos números que guardaste.</span>');
+$("alerts").innerHTML=al.map(function(x){return"<li>"+x+"</li>"}).join("");
+var wa=v("wa")/100,wc=v("wc")/100,wq=v("wq")/100,f2=0,c2=0;
+it.forEach(function(x){f2+=x.p*(1+wa)*x.q*(1+wq);c2+=x.cv*(1+wc)*x.q*(1+wq)});
+var l2=f2-c2-cf,m2=f2>0?(f2-c2)/f2:0,pe2=m2>0&&cf>0?cf/m2:NaN;
+$("wif").innerHTML=it.length&&(wa||wc||wq)?row("Novo lucro líquido por mês",f(l2),l2>=0?"good":"bad")+row("Diferença para hoje",(l2-luc>=0?"+":"")+f(l2-luc),l2-luc>=0?"good":"bad")+row("Novo valor que precisas de vender",isFinite(pe2)?f(pe2):"-"):'<p class="mu">Escreve uma variação para ver o efeito.</p>';
+}
+
+calc();
+boot();
+</script>
+</body>
+</html>
